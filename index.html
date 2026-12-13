@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Work@Wunderlin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Work@Wunderlin">
+<meta name="theme-color" content="#0f766e">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  :root { --acc:#0f766e; --warn:#c2410c; --ok:#15803d; --bg:#f6f7f8; --line:#e3e6e8; --mut:#6b7280; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:#1f2937; font-size:16px; }
+  header { background:var(--acc); color:#fff; padding:12px 16px; position:sticky; top:0; z-index:5; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  header h1 { margin:0; font-size:18px; font-weight:600; }
+  .who { font-size:13px; opacity:.9; text-align:right; }
+  .who button { background:none; border:0; color:#fff; text-decoration:underline; font-size:13px; padding:0; cursor:pointer; }
+  .nav { display:flex; align-items:center; justify-content:space-between; margin-top:8px; }
+  .nav button { background:rgba(255,255,255,.18); color:#fff; border:0; border-radius:8px; width:44px; height:36px; font-size:20px; }
+  .nav button:disabled { opacity:.3; }
+  .nav b { font-size:17px; }
+  .agbar { display:flex; gap:8px; margin-top:8px; }
+  .agbar select { flex:1; padding:7px; font-size:15px; border-radius:8px; border:0; }
+  .agbar button { background:rgba(255,255,255,.18); color:#fff; border:0; border-radius:8px; padding:0 12px; font-size:14px; }
+  main { max-width:640px; margin:0 auto; padding:12px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .card h2 { font-size:16px; margin:0 0 10px; }
+  label.f { display:block; font-size:13px; color:var(--mut); margin:10px 0 4px; }
+  input, select, textarea { width:100%; font-size:16px; padding:10px; border:1px solid #cfd4d8; border-radius:8px; background:#fff; font-family:inherit; }
+  input[type=checkbox] { width:auto; }
+  .row { display:flex; gap:8px; } .row > div { flex:1; min-width:0; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chips label { border:1px solid #cfd4d8; border-radius:20px; padding:7px 12px; font-size:14px; user-select:none; cursor:pointer; }
+  .chips input { display:none; }
+  .chips label.on { background:var(--acc); border-color:var(--acc); color:#fff; }
+  .pp { border:1px solid #e1e5e8; border-radius:10px; padding:10px 12px; margin-top:8px; }
+  .pp h3 { font-size:14px; margin:12px 0 4px; }
+  .pp h3:first-child { margin-top:0; }
+  .pp label { display:flex; gap:8px; align-items:flex-start; padding:5px 0; font-size:14px; cursor:pointer; }
+  .pp input { width:20px; height:20px; flex:none; margin:1px 0 0; }
+  .pp .bett { background:#fff6e0; border-radius:8px; padding:6px 10px; margin:4px 0 6px; font-size:14px; }
+  .pp ul { margin:4px 0; padding-left:18px; font-size:14px; }
+  .pp li.ok { color:var(--mut); }
+  .btn { display:block; width:100%; border:0; border-radius:10px; padding:14px; font-size:16px; font-weight:600; background:var(--acc); color:#fff; margin-top:14px; cursor:pointer; }
+  .btn.sec { background:#fff; color:var(--warn); border:1px solid var(--warn); }
+  .btn.ghost { background:#fff; color:var(--acc); border:1px solid var(--acc); }
+  .btn.ok { background:var(--ok); }
+  .btn.sm { display:inline-block; width:auto; padding:8px 12px; font-size:14px; margin:6px 6px 0 0; }
+  .link { background:none; border:0; color:var(--acc); text-decoration:underline; font-size:14px; padding:8px 0; cursor:pointer; }
+  .entry { display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .entry:last-child { border-bottom:0; }
+  .entry .d { font-weight:600; }
+  .entry .s { font-size:13px; color:var(--mut); margin-top:2px; }
+  .entry .h { font-weight:600; white-space:nowrap; text-align:right; }
+  .del { background:none; border:0; color:var(--mut); font-size:13px; padding:4px 0; cursor:pointer; }
+  .del.sure { color:var(--warn); font-weight:600; }
+  .tot { display:flex; justify-content:space-between; font-weight:700; padding-top:10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td { padding:6px 0; border-bottom:1px solid var(--line); } td.r { text-align:right; white-space:nowrap; }
+  tr.b td { font-weight:700; border-top:2px solid #1f2937; border-bottom:0; font-size:16px; }
+  .badge { display:inline-block; padding:3px 10px; border-radius:12px; font-size:13px; font-weight:600; }
+  .b-open { background:#eef2f6; color:#334155; } .b-pr { background:#fef3c7; color:#92400e; }
+  .b-be { background:#fde7dc; color:var(--warn); } .b-fr { background:#dcfce7; color:var(--ok); }
+  .ck { display:flex; justify-content:space-between; gap:8px; font-size:14px; padding:4px 0; }
+  .hint { font-size:13px; color:var(--mut); }
+  .msg { position:fixed; left:12px; right:12px; bottom:16px; max-width:616px; margin:0 auto; padding:12px 14px; border-radius:10px; color:#fff; font-size:15px; display:none; z-index:10; }
+  .msg.err { background:var(--warn); } .msg.inf { background:#1f2937; }
+  #busy { position:fixed; inset:0; background:rgba(255,255,255,.5); display:none; z-index:9; }
+  .kom { background:#fff7ed; border-left:3px solid var(--warn); padding:8px 10px; font-size:14px; margin:10px 0; white-space:pre-wrap; }
+  .pers { border-bottom:1px solid var(--line); padding:10px 0; }
+  .pers:last-child { border-bottom:0; }
+  .pers .n { font-weight:600; }
+  .inaktiv { opacity:.5; }
+  .code { font-size:28px; letter-spacing:8px; text-align:center; }
+  .fl { display:flex; gap:16px; margin-top:2px; }
+  .fl .link { padding:6px 0; font-size:14px; }
+  .gal { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+  .gal:empty { display:none; }
+  .th { position:relative; }
+  .th img { width:76px; height:76px; object-fit:cover; border-radius:8px; display:block; cursor:zoom-in; background:#eee; }
+  .th .x { position:absolute; top:-7px; right:-7px; min-width:26px; height:26px; border-radius:13px; border:0; background:#1f2937; color:#fff; font-size:13px; padding:0 6px; }
+  .th .x.sure { background:var(--warn); }
+  #lb { position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; z-index:20; align-items:center; justify-content:center; }
+  #lb img { max-width:100%; max-height:100%; }
+  .kpis { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin-bottom:12px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .kpi .l { font-size:12px; color:var(--mut); }
+  .kpi .v { font-size:22px; font-weight:700; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .kpi .u { font-size:12px; color:var(--mut); margin-top:2px; }
+  .todo { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px solid var(--line); font-size:14px; cursor:pointer; }
+  .todo:last-child { border-bottom:0; }
+  .todo .i { flex:0 0 auto; }
+  .todo .t { flex:1; }
+  .todo .go { color:var(--acc); font-weight:600; white-space:nowrap; }
+  .todo.still { cursor:default; color:var(--mut); }
+  .pk table td { font-size:14px; }
+  .entry.klick { cursor:pointer; }
+  .entry.klick:active { background:#f3f4f6; }
+  .entry .pf { color:var(--acc); font-size:13px; }
+  .det td:first-child { color:var(--mut); width:38%; vertical-align:top; }
+  .vg { border-bottom:1px solid var(--line); padding:10px 0; }
+  .vg:last-child { border-bottom:0; }
+  .vg .d { font-weight:600; }
+  .vg .s { font-size:14px; margin-top:4px; white-space:pre-wrap; }
+  .pl { padding:8px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .pl:last-child { border-bottom:0; }
+  .pl .z { font-size:12px; color:var(--mut); }
+  .pl .x { font-size:13px; color:#374151; margin-top:2px; word-break:break-word; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1 id="title"></h1><div class="who" id="who"></div></div>
+  <div id="agbar"></div>
+  <div class="nav" id="nav" style="display:none">
+    <button id="prev" aria-label="Vormonat">‹</button>
+    <b id="mname">…</b>
+    <button id="next" aria-label="Nächster Monat">›</button>
+  </div>
+</header>
+<main id="app"></main>
+<div id="busy"></div>
+<div id="msg" class="msg"></div>
+
+
+<script type="text/plain" id="ww-main">
+const B = window.__BOOT__;
+let D = null, ersterStart = true, offenId = null, bearbId = null, vgOffen = false, PROT = null, protFilter = '', protAnzahl = 15;
+let S = null, ML = null, ansicht = 'laden', monat = B.monat, maId = B.maId, rejectOpen = false, pending = null, otpAn = '', bearbeite = null;
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function chf(n) { return Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, "'"); }
+function hm(h) { const m = Math.round(h * 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); }
+const tage = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+function datumCH(d) { const x = new Date(d + 'T12:00:00'); return tage[x.getDay()] + ' ' + d.slice(8,10) + '.' + d.slice(5,7) + '.'; }
+var store = { get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } },
+              set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
+let SESS = store.get('ww_sess', '');
+
+// Serveraufruf: in Google (google.script.run) oder als eigenständige Seite per fetch an die JSON-API (doPost).
+function call(fn, ...args) {
+  $('busy').style.display = 'block';
+  return new Promise((res, rej) => {
+    const ok = r => { $('busy').style.display = 'none'; res(r); };
+    const fail = e => {
+      $('busy').style.display = 'none';
+      const m = (e && e.message ? e.message : String(e)).replace(/^Error:\s*/, '');
+      if (m === 'SESSION') { SESS = ''; store.set('ww_sess', ''); zeigeLogin('Bitte melde dich (erneut) an.'); rej(null); }
+      else rej(new Error(m));
+    };
+    if (window.WW_API) {
+      // text/plain: keine CORS-Vorabanfrage; ohne Cookies, damit Google-Konten im Browser nicht stören
+      fetch(window.WW_API, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), credentials: 'omit', redirect: 'follow' })
+        .then(r => { if (!r.ok) throw new Error('Keine Verbindung zum Server (' + r.status + ').'); return r.json(); })
+        .then(d => d && d.ok ? ok(d.r) : fail(new Error(d && d.e || 'Unbekannter Fehler')))
+        .catch(e => fail(e && e.name === 'TypeError' ? new Error('Keine Verbindung. Bitte Internet prüfen und nochmals versuchen.') : e));
+    } else {
+      google.script.run.withSuccessHandler(ok).withFailureHandler(fail)[fn](...args);
+    }
+  });
+}
+function zeige(text, err) {
+  const m = $('msg'); m.textContent = text; m.className = 'msg ' + (err ? 'err' : 'inf'); m.style.display = 'block';
+  clearTimeout(zeige.t); zeige.t = setTimeout(() => m.style.display = 'none', err ? 6000 : 3000);
+}
+function fehler(e) { if (e) zeige(e.message || String(e), true); }
+
+// ------------------------------------------------------------- Kopfbereich
+function kopf() {
+  $('title').textContent = B.appName;
+  const drin = ansicht === 'app' || ansicht === 'ma' || ansicht === 'dash';
+  $('who').innerHTML = drin && S && S.user ? esc(S.user.name) + '<br><button id="bOut">Abmelden</button>' : '';
+  if ($('bOut')) $('bOut').onclick = abmelden;
+  $('nav').style.display = ansicht === 'app' && S && !S.keineMitarbeiter ? 'flex' : 'none';
+  let ag = '';
+  if (drin && S && S.rolle === 'ag') {
+    ag = '<div class="agbar">' + (ansicht !== 'dash' ? '<button id="bDash">Übersicht</button>' : '') +
+      (ansicht === 'app' && S.mitarbeiter && S.mitarbeiter.length
+      ? '<select id="maSel">' + S.mitarbeiter.map(m => '<option value="' + esc(m.id) + '"' + (S.ma && m.id === S.ma.id ? ' selected' : '') + '>' + esc(m.name) + '</option>').join('') + '</select>'
+      : '<span style="flex:1"></span>') +
+      (ansicht === 'dash' ? '<button id="bEin">Einsätze</button>' : '') +
+      '<button id="bMa">' + (ansicht === 'ma' ? '← Einsätze' : 'Mitarbeitende') + '</button></div>';
+  }
+  $('agbar').innerHTML = ag;
+  if ($('maSel')) $('maSel').onchange = e => { maId = e.target.value; laden(); };
+  if ($('bMa')) $('bMa').onclick = () => ansicht === 'ma' ? laden() : mitarbeitende();
+  if ($('bDash')) $('bDash').onclick = dashboard;
+  if ($('bEin')) $('bEin').onclick = () => { monat = B.heute.slice(0, 7); laden(); };
+  if (S && S.monatName) $('mname').textContent = S.monatName;
+  $('next').disabled = monat >= B.heute.slice(0, 7);
+}
+$('prev').onclick = () => wechsel(-1);
+$('next').onclick = () => wechsel(1);
+function wechsel(delta) {
+  const [y, m] = monat.split('-').map(Number);
+  const d = new Date(y, m - 1 + delta, 1);
+  monat = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  laden();
+}
+
+// ------------------------------------------------------------- Anmeldung
+function zeigeLogin(info) {
+  ansicht = 'login'; S = null; ersterStart = true; kopf();
+  $('app').innerHTML = '<div class="card"><h2>Anmelden</h2>' + (info ? '<p class="hint">' + esc(info) + '</p>' : '') +
+    '<form id="fLogin" autocomplete="on">' +
+    '<label class="f" for="lEmail">E-Mail</label><input id="lEmail" type="email" autocomplete="username" required value="' + esc(store.get('ww_email', '')) + '">' +
+    '<label class="f" for="lPw">Passwort</label><input id="lPw" type="password" autocomplete="current-password" required>' +
+    '<button class="btn" type="submit">Anmelden</button></form>' +
+    '<button class="link" id="bVergessen">Passwort vergessen?</button></div>';
+  $('fLogin').onsubmit = async ev => {
+    ev.preventDefault();
+    const email = $('lEmail').value.trim();
+    try {
+      const r = await call('api_login', email, $('lPw').value, store.get('ww_geraet', ''));
+      store.set('ww_email', email);
+      if (r.otp) { pending = r.pending; otpAn = r.an; zeigeOtp(); } else angemeldet(r);
+    } catch (e) { fehler(e); }
+  };
+  $('bVergessen').onclick = async () => {
+    const email = $('lEmail').value.trim();
+    if (!email) { zeige('Bitte zuerst die E-Mail-Adresse eingeben.', true); return; }
+    try { zeige(await call('api_passwortVergessen', email)); } catch (e) { fehler(e); }
+  };
+  (store.get('ww_email', '') ? $('lPw') : $('lEmail')).focus();
+}
+
+function zeigeOtp() {
+  ansicht = 'otp'; kopf();
+  $('app').innerHTML = '<div class="card"><h2>Code eingeben</h2>' +
+    '<p class="hint">Wir haben dir einen 6-stelligen Code an <b>' + esc(otpAn) + '</b> geschickt.</p>' +
+    '<form id="fOtp"><input id="oCode" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>' +
+    '<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px"><input type="checkbox" id="oMerken" checked> Dieses Gerät ' + B.geraetTage + ' Tage merken (kein Code nötig)</label>' +
+    '<button class="btn" type="submit">Bestätigen</button></form>' +
+    '<button class="link" id="bZurueck">Zurück zur Anmeldung</button></div>';
+  $('oCode').focus();
+  $('fOtp').onsubmit = async ev => {
+    ev.preventDefault();
+    try { angemeldet(await call('api_otp', pending, $('oCode').value, $('oMerken').checked)); } catch (e) { fehler(e); }
+  };
+  $('bZurueck').onclick = () => zeigeLogin();
+}
+
+function angemeldet(r) {
+  SESS = r.session; store.set('ww_sess', SESS);
+  if (r.geraet) store.set('ww_geraet', r.geraet);
+  laden();
+}
+
+async function abmelden() {
+  try { await call('api_logout', SESS); } catch (e) {}
+  SESS = ''; store.set('ww_sess', '');
+  zeigeLogin('Du bist abgemeldet.');
+}
+
+async function zeigePwSetzen() {
+  ansicht = 'pw'; kopf();
+  let info;
+  try { info = await call('api_pwLinkPruefen', B.pwToken); }
+  catch (e) { B.pwToken = ''; zeigeLogin(e && e.message); return; }
+  $('app').innerHTML = '<div class="card"><h2>Passwort festlegen</h2>' +
+    '<p>Hallo ' + esc(info.name) + '! Lege dein Passwort für <b>' + esc(info.email) + '</b> fest.</p>' +
+    '<p class="hint">Mindestens ' + B.pwMin + ' Zeichen, mit Buchstaben und Zahlen.</p>' +
+    '<form id="fPw"><input type="email" autocomplete="username" value="' + esc(info.email) + '" style="display:none">' +
+    '<label class="f">Neues Passwort</label><input id="p1" type="password" autocomplete="new-password" required>' +
+    '<label class="f">Passwort wiederholen</label><input id="p2" type="password" autocomplete="new-password" required>' +
+    '<button class="btn" type="submit">Passwort speichern</button></form></div>';
+  $('fPw').onsubmit = async ev => {
+    ev.preventDefault();
+    if ($('p1').value !== $('p2').value) { zeige('Die Passwörter stimmen nicht überein.', true); return; }
+    try {
+      const r = await call('api_passwortSetzen', B.pwToken, $('p1').value);
+      B.pwToken = ''; store.set('ww_email', r.email);
+      zeigeLogin('Passwort gespeichert. Du kannst dich jetzt anmelden.');
+    } catch (e) { fehler(e); }
+  };
+}
+
+// ------------------------------------------------------------- Einsätze
+async function laden() {
+  if (!SESS) { zeigeLogin(); return; }
+  try {
+    S = await call('api_state', SESS, monat, maId);
+    if (S.ma) maId = S.ma.id;
+    offenId = null; bearbId = null;
+    if (ersterStart && S.rolle === 'ag') { ersterStart = false; return dashboard(); }
+    ersterStart = false;
+    ansicht = 'app'; rejectOpen = false; render();
+  } catch (e) { fehler(e); }
+}
+
+function render() {
+  kopf();
+  if (S.keineMitarbeiter) {
+    $('app').innerHTML = '<div class="card"><h2>Willkommen</h2><p>Es sind noch keine Arbeitnehmenden erfasst.</p>' +
+      '<button class="btn" id="bErste">Erste Person anlegen</button></div>';
+    $('bErste').onclick = () => { bearbeite = {}; mitarbeitende(); };
+    return;
+  }
+  const offen = offenId && S.eintraege.filter(x => x.id === offenId)[0];
+  if (!offen) { offenId = null; bearbId = null; }
+  if (offen) {
+    $('app').innerHTML = (bearbId === offen.id && !S.gesperrt) ? formular(offen) : detailKarte(offen);
+    binden(); window.scrollTo(0, 0);
+    return;
+  }
+  let h = S.rolle === 'an' ? vorgabenKarte() : '';
+  h += statusKarte();
+  if (!S.gesperrt) h += formular();
+  h += liste();
+  h += archivKarte();
+  if (S.rolle === 'ag') h += verwaltung();
+  $('app').innerHTML = h;
+  binden();
+}
+
+function badge() {
+  const a = S.abschluss;
+  if (!a) return '<span class="badge b-open">Offen</span>';
+  const cls = { 'In Prüfung':'b-pr', 'Beanstandet':'b-be', 'Freigegeben':'b-fr' }[a.status] || 'b-open';
+  return '<span class="badge ' + cls + '">' + esc(a.status) + '</span>';
+}
+
+function lohnTabelle(c) {
+  let t = '<table>';
+  const z = (l, b, cls) => t += '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + l + '</td><td class="r">' + b + '</td></tr>';
+  z('Grundlohn (' + c.stunden.toFixed(2) + ' h × ' + Number(c.grundlohnStd).toFixed(2) + ')', chf(c.grundlohn));
+  z('Ferienzuschlag ' + c.ferienProzent + ' %', chf(c.ferien));
+  z('<b>Bruttolohn</b>', '<b>' + chf(c.brutto) + '</b>');
+  c.abzuege.forEach(a => z('– ' + esc(a.name) + ' ' + a.prozent + ' %', '–' + chf(a.betrag)));
+  if (c.rundung) z('Rundung', chf(c.rundung));
+  z('Nettolohn', 'CHF ' + chf(c.netto), 'b');
+  return t + '</table>';
+}
+
+function statusKarte() {
+  const a = S.abschluss;
+  const wer = S.rolle === 'ag' ? ' – ' + esc(S.ma.name) : '';
+  let h = '<div class="card" id="abschluss"><h2>Monatsabschluss' + wer + ' ' + badge() + '</h2>';
+  if (!a) {
+    h += '<p class="hint">' + (monat === B.heute.slice(0, 7)
+      ? 'Am 1. des nächsten Monats wird die Abrechnung erstellt und an beide Seiten zur Prüfung geschickt.'
+      : 'Für diesen Monat gibt es noch keinen Abschluss.') + '</p>';
+    if (S.eintraege.length) h += '<details><summary class="hint">Vorschau Lohn (' + hm(S.stunden) + ' h)</summary>' + lohnTabelle(S.vorschau) + '</details>';
+    return h + '</div>';
+  }
+  if (a.status === 'Beanstandet') {
+    h += '<div class="kom">' + esc(a.kommentar) + '</div><p class="hint">Der Monat ist wieder offen. Einsätze korrigieren – ' +
+      (S.rolle === 'ag' ? 'danach unten „Erneut zur Prüfung senden“.' : 'danach kommt eine neue Abrechnung.') + '</p>';
+    return h + '</div>';
+  }
+  h += lohnTabelle(a.calc);
+  h += '<div style="margin-top:12px">' +
+    '<div class="ck"><span>Arbeitnehmer/in</span><span>' + (a.bestAN ? '✓ ' + esc(a.bestAN) : '⏳ ausstehend') + '</span></div>' +
+    '<div class="ck"><span>Arbeitgeber</span><span>' + (a.bestAG ? '✓ ' + esc(a.bestAG) : '⏳ ausstehend') + '</span></div></div>';
+  if (a.pdf) h += '<p><a href="' + esc(a.pdf) + '" target="_blank">📄 Lohnabrechnung (PDF) öffnen</a></p>';
+  const meine = S.rolle === 'an' ? a.bestAN : a.bestAG;
+  if (a.status === 'In Prüfung' && !meine) {
+    h += '<p class="hint" style="margin-top:12px">Bitte Einsätze unten prüfen.</p>' +
+      '<button class="btn ok" id="bOk">✓ Alles korrekt – bestätigen</button>';
+    h += rejectOpen
+      ? '<label class="f">Was stimmt nicht?</label><textarea id="kom" rows="3" placeholder="z.B. Einsatz vom 12. fehlt"></textarea>' +
+        '<button class="btn sec" id="bRejSend">Fehler melden senden</button>'
+      : '<button class="btn sec" id="bRej">Fehler melden</button>';
+  } else if (a.status === 'In Prüfung') {
+    h += '<p class="hint">Bestätigt. Warten auf die andere Seite.</p>';
+  } else if (a.status === 'Freigegeben') {
+    h += '<p class="hint">Von beiden bestätigt. Die Lohnabrechnung wurde per E-Mail verschickt.</p>';
+    if (S.rolle === 'ag') h += fairbossKarte(a);
+  }
+  return h + '</div>';
+}
+
+function fairbossKarte(a) {
+  const f = a.fairboss;
+  let h = '<h2 style="margin-top:16px">Abgleich Fairboss</h2>';
+  if (f) {
+    const ok = f.ergebnis.indexOf('✓') === 0;
+    h += '<div class="kom" style="border-color:' + (ok ? 'var(--ok)' : 'var(--warn)') + ';background:' + (ok ? '#f0fdf4' : '#fff7ed') + '">' +
+      esc(f.ergebnis) + '</div><details><summary class="hint">Neu erfassen</summary>';
+  }
+  h += '<p class="hint">Werte von der Fairboss-Lohnabrechnung abtippen. App: ' + a.calc.stunden.toFixed(2) + ' h · Brutto ' +
+    chf(a.calc.brutto) + ' · Netto ' + chf(a.calc.netto) + '</p>' +
+    '<div class="row"><div><label class="f">Stunden</label><input id="fbH" inputmode="decimal"></div>' +
+    '<div><label class="f">Brutto CHF</label><input id="fbB" inputmode="decimal" placeholder="optional"></div>' +
+    '<div><label class="f">Netto CHF</label><input id="fbN" inputmode="decimal"></div></div>' +
+    '<button class="btn" id="bFb">Vergleichen</button>';
+  return h + (f ? '</details>' : '');
+}
+
+const PAUSEN = [0, 5, 10, 15, 20, 30, 45, 60, 90];
+
+function formular(e) {
+  const istAktuell = monat === B.heute.slice(0, 7);
+  const letzterTag = new Date(+monat.slice(0, 4), +monat.slice(5, 7), 0).getDate();
+  const max = istAktuell ? B.heute : monat + '-' + String(letzterTag).padStart(2, '0');
+  const datum = e ? e.datum : (istAktuell ? B.heute : monat + '-01');
+  const von = e ? e.von : store.get('ww_von', '08:00'), bis = e ? e.bis : store.get('ww_bis', '11:00');
+  const pause = e ? e.pause : 0;
+  const teile = e ? String(e.bereiche || '').split(', ') : [];
+  const pausen = PAUSEN.indexOf(pause) >= 0 ? PAUSEN : PAUSEN.concat(pause).sort((a, b) => a - b);
+  const plan = e ? ((e.putzplan && e.putzplan.plan) || '') : planFuerTag(datum);
+  ppErledigt = e && e.putzplan ? (e.putzplan.erledigt || []).slice() : [];
+  const chips = (list) => '<div class="chips">' + list.map(x => {
+    const an = teile.indexOf(x) >= 0;
+    return '<label' + (an ? ' class="on"' : '') + '><input type="checkbox" name="auf" value="' + esc(x) + '"' + (an ? ' checked' : '') + '>' + esc(x) + '</label>';
+  }).join('') + '</div>';
+  return '<div class="card"><h2>' + (e ? 'Einsatz bearbeiten' : 'Neuer Einsatz') + (S.rolle === 'ag' ? ' – ' + esc(S.ma.name) : '') + '</h2>' +
+    '<label class="f">Datum</label><input type="date" id="fDatum" value="' + datum + '" min="' + monat + '-01" max="' + max + '">' +
+    '<div class="row"><div><label class="f">Von</label><input type="time" id="fVon" step="300" value="' + esc(von) + '"></div>' +
+    '<div><label class="f">Bis</label><input type="time" id="fBis" step="300" value="' + esc(bis) + '"></div></div>' +
+    '<div class="row"><div><label class="f">Pause</label><select id="fPause">' +
+      pausen.map(p => '<option value="' + p + '"' + (p === pause ? ' selected' : '') + '>' + (p ? p + ' Min.' : 'Keine Pause') + '</option>').join('') +
+    '</select></div><div><label class="f">Arbeitszeit</label><div id="fDauer" style="padding:10px 0;font-weight:600"></div></div></div>' +
+    '<label class="f">Art</label><select id="fArt">' + B.arten.map(x => '<option' + (e && e.art === x ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</select>' +
+    '<label class="f">Putzplan</label><select id="fPlan"><option value="">Kein Putzplan</option>' +
+      B.putzplaene.map(p => '<option value="' + esc(p.id) + '"' + (p.id === plan ? ' selected' : '') + '>' + esc(p.name) +
+        ' · ' + esc(p.dauer) + '</option>').join('') + '</select>' +
+    '<div id="fCheck">' + checkliste(plan, datum) + '</div>' +
+    '<div id="fGeputzt"' + (plan ? ' style="display:none"' : '') + '><label class="f">Geputzt</label>' + chips(B.bereiche) + '</div>' +
+    '<label class="f">Sonderaufgaben</label>' + chips(B.sonder) +
+    '<label class="f">Bemerkung (optional)</label><textarea id="fBem" rows="2">' + (e ? esc(e.bemerkung) : '') + '</textarea>' +
+    (e ? '' : '<label class="f">Fotos (optional, max. ' + MAX_FOTOS + ')</label><input type="file" id="fFotos" accept="image/*" multiple>') +
+    '<button class="btn" id="bSave">' + (e ? 'Änderungen speichern' : 'Einsatz speichern') + '</button>' +
+    (e ? '<button class="btn ghost" id="bAbbr">Abbrechen</button>' : '') + '</div>';
+}
+
+// ------------------------------------------------------------- Putzpläne
+let ppErledigt = [];
+function planVon(id) { return B.putzplaene.filter(p => p.id === id)[0] || null; }
+function planFuerTag(datum) {
+  const wt = new Date(datum + 'T12:00:00').getDay();
+  const p = B.putzplaene.filter(x => x.wochentag === wt)[0];
+  return p ? p.id : '';
+}
+function bettDerWoche(datum) {
+  const W = B.bettwaesche, utc = d => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
+  const n = W.betten.length, w = Math.floor((utc(datum) - utc(W.start)) / 86400000 / 7);
+  return { bett: W.betten[((w % n) + n) % n], woche: ((w % n) + n) % n + 1 };
+}
+function checkliste(id, datum) {
+  const p = planVon(id);
+  if (!p) return '';
+  let h = '<div class="pp"><p class="hint" style="margin:0 0 8px">' + esc(p.ziel) + '</p>';
+  if (p.bettwaesche && datum) {
+    const b = bettDerWoche(datum);
+    h += '<div class="bett">🛏️ Bettwäsche diese Woche (Woche ' + b.woche + '): <b>' + esc(b.bett) + '</b></div>';
+  }
+  p.abschnitte.forEach((a, i) => {
+    h += '<h3>' + (i + 1) + '. ' + esc(a.titel) + (a.eineAus ? ' <span class="hint">(eine auswählen)</span>' : '') + '</h3>';
+    a.aufgaben.forEach(x => {
+      h += '<label><input type="checkbox" name="pp" value="' + esc(x[0]) + '"' + (ppErledigt.indexOf(x[0]) >= 0 ? ' checked' : '') + '>' +
+        '<span>' + esc(x[1]) + '</span></label>';
+    });
+  });
+  return h + '<button class="btn sm ghost" type="button" id="bPpAlle">Alle abhaken</button>' +
+    '<p class="hint" style="margin:8px 0 0">' + esc(p.hinweis) + ' Nicht Erledigtes bitte unter „Bemerkung“ notieren.</p></div>';
+}
+function planZaehlen(pp) {
+  const p = planVon(pp.plan);
+  if (!p) return { n: 0, ok: 0 };
+  let n = 0, ok = 0;
+  p.abschnitte.forEach(a => {
+    if (a.eineAus) { n++; if (a.aufgaben.some(x => pp.erledigt.indexOf(x[0]) >= 0)) ok++; return; }
+    a.aufgaben.forEach(x => { n++; if (pp.erledigt.indexOf(x[0]) >= 0) ok++; });
+  });
+  return { n: n, ok: ok, p: p };
+}
+function planKurz(pp) {
+  const z = planZaehlen(pp);
+  return z.p ? z.p.name + ' ' + z.ok + '/' + z.n + (z.ok === z.n ? ' ✓' : '') : '';
+}
+function putzplanAnsicht(pp) {
+  const z = planZaehlen(pp);
+  if (!z.p) return '–';
+  let h = '<b>' + esc(z.p.name) + '</b> · ' + z.ok + ' von ' + z.n + ' erledigt' + (pp.bett ? '<br>🛏️ Bettwäsche: ' + esc(pp.bett) : '');
+  z.p.abschnitte.forEach(a => {
+    h += '<div style="margin-top:6px"><b>' + esc(a.titel) + '</b></div><ul style="margin:2px 0;padding-left:0;list-style:none">';
+    a.aufgaben.forEach(x => {
+      const ok = pp.erledigt.indexOf(x[0]) >= 0;
+      if (a.eineAus && !ok) return;
+      h += '<li' + (ok ? '' : ' style="color:#b3261e"') + '>' + (ok ? '✓ ' : '✗ ') + esc(x[1]) + '</li>';
+    });
+    if (a.eineAus && !a.aufgaben.some(x => pp.erledigt.indexOf(x[0]) >= 0)) h += '<li style="color:#b3261e">✗ keine gewählt</li>';
+    h += '</ul>';
+  });
+  return h;
+}
+function formAufgaben() {
+  const versteckt = $('fGeputzt') && $('fGeputzt').style.display === 'none';
+  return [...document.querySelectorAll('input[name=auf]:checked')]
+    .filter(i => !(versteckt && $('fGeputzt').contains(i))).map(i => i.value);
+}
+function formPutzplan() {
+  const id = $('fPlan') ? $('fPlan').value : '';
+  return id ? { plan: id, erledigt: [...document.querySelectorAll('input[name=pp]:checked')].map(i => i.value) } : null;
+}
+function checklisteBinden() {
+  document.querySelectorAll('input[name=pp]').forEach(i => i.onchange = () => {
+    ppErledigt = [...document.querySelectorAll('input[name=pp]:checked')].map(x => x.value);
+  });
+  if ($('bPpAlle')) $('bPpAlle').onclick = () => {
+    document.querySelectorAll('input[name=pp]').forEach(i => { i.checked = true; });
+    ppErledigt = [...document.querySelectorAll('input[name=pp]:checked')].map(x => x.value);
+  };
+}
+function checklisteNeu() {
+  const id = $('fPlan').value;
+  $('fCheck').innerHTML = checkliste(id, $('fDatum').value);
+  $('fGeputzt').style.display = id ? 'none' : '';
+  checklisteBinden();
+}
+
+function detailKarte(e) {
+  const teile = String(e.bereiche || '').split(', ').filter(Boolean);
+  const geputzt = teile.filter(x => B.bereiche.indexOf(x) >= 0), sonder = teile.filter(x => B.bereiche.indexOf(x) < 0);
+  const n = (e.fotos || []).length;
+  const z = (l, v) => '<tr><td>' + l + '</td><td>' + v + '</td></tr>';
+  return '<div class="card"><button class="link" id="bZur">‹ Zurück zur Liste</button>' +
+    '<h2>Einsatz ' + datumCH(e.datum) + e.datum.slice(0, 4) + (S.rolle === 'ag' ? ' – ' + esc(S.ma.name) : '') + '</h2>' +
+    '<table class="det">' +
+    z('Zeit', e.von + ' – ' + e.bis + ' Uhr') + z('Pause', e.pause ? e.pause + ' Min.' : 'keine') +
+    z('Arbeitszeit', '<b>' + hm(e.stunden) + ' h</b>') + z('Art', esc(e.art)) +
+    (e.putzplan ? z('Putzplan', putzplanAnsicht(e.putzplan)) : z('Geputzt', esc(geputzt.join(', ') || '–'))) +
+    (sonder.length ? z('Sonderaufgaben', esc(sonder.join(', '))) : '') +
+    z('Bemerkung', e.bemerkung ? '<i>' + esc(e.bemerkung) + '</i>' : '–') +
+    z('Erfasst', esc(e.erfasstVon || '–') + (e.erfasstAm ? '<br><span class="hint">' + esc(e.erfasstAm) + '</span>' : '')) +
+    (e.geaendertAm ? z('Zuletzt geändert', esc(e.geaendertVon) + '<br><span class="hint">' + esc(e.geaendertAm) + '</span>') : '') +
+    '</table>' +
+    '<h2 style="margin-top:16px">Fotos' + (n ? ' (' + n + ')' : '') + '</h2>' + (n ? '' : '<p class="hint">Keine Fotos.</p>') +
+    '<div class="gal" id="gal_' + esc(e.id) + '"></div>' +
+    (!S.gesperrt && n < MAX_FOTOS ? '<label class="btn sm ghost">＋ Foto hinzufügen<input type="file" accept="image/*" multiple hidden data-add="' + esc(e.id) + '"></label>' : '') +
+    (S.gesperrt ? '<p class="hint" style="margin-top:14px">🔒 Monat abgeschlossen – nur Ansicht.</p>'
+      : '<button class="btn" id="bEdit">✏️ Bearbeiten</button><button class="btn sec" id="bDelE">Einsatz löschen</button>') +
+    '</div>';
+}
+
+function liste() {
+  let h = '<div class="card"><h2>Einsätze ' + esc(S.monatName) + '</h2>';
+  if (!S.eintraege.length) return h + '<p class="hint">Noch keine Einsätze erfasst.</p></div>';
+  S.eintraege.forEach(e => {
+    const nF = (e.fotos || []).length;
+    h += '<div class="entry klick" data-open="' + esc(e.id) + '"><div><div class="d">' + datumCH(e.datum) + ' · ' + e.von + '–' + e.bis +
+      (e.pause ? ' <span class="hint">(−' + e.pause + ' Min.)</span>' : '') + '</div>' +
+      '<div class="s">' + (e.art !== B.arten[0] ? '<b>' + esc(e.art) + '</b> · ' : '') +
+      (e.putzplan ? esc(planKurz(e.putzplan)) + (e.bereiche ? ' · ' + esc(e.bereiche) : '') : esc(e.bereiche || '–')) +
+      (e.bemerkung ? '<br><i>' + esc(e.bemerkung) + '</i>' : '') +
+      (e.erfasstVon && S.ma && e.erfasstVon !== S.ma.name ? '<br>erfasst von ' + esc(e.erfasstVon) : '') + '</div>' +
+      (nF ? '<div class="pf">📷 ' + nF + ' Foto' + (nF > 1 ? 's' : '') + '</div>' : '') + '</div>' +
+      '<div class="h">' + hm(e.stunden) + ' h<br><span class="hint">ansehen ›</span></div></div>';
+  });
+  return h + '<div class="tot"><span>Total</span><span>' + hm(S.stunden) + ' h</span></div>' +
+    '<p class="hint">Einsatz antippen zum Ansehen' + (S.gesperrt ? '.' : ', Bearbeiten oder Löschen.') + '</p></div>';
+}
+
+// ------------------------------------------------------------- Fotos
+const MAX_FOTOS = 10;
+const FOTOS = {};          // Cache: Einsatz-ID -> [{id, src}]
+const OFFEN = new Set();   // aufgeklappte Galerien
+
+function fotoZeile(e) {
+  const n = (e.fotos || []).length;
+  const id = esc(e.id);
+  let h = '<div class="fl">';
+  if (n) h += '<button class="link" data-gal="' + id + '">📷 ' + n + ' Foto' + (n > 1 ? 's' : '') + (OFFEN.has(e.id) ? ' ▴' : ' ▾') + '</button>';
+  if (!S.gesperrt && n < MAX_FOTOS) h += '<label class="link">＋ Foto<input type="file" accept="image/*" multiple hidden data-add="' + id + '"></label>';
+  return h + '</div><div class="gal" id="gal_' + id + '"></div>';
+}
+
+function verkleinere(file, max, q) {
+  max = max || 1600; q = q || 0.8;
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const f = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * f); c.height = Math.round(img.naturalHeight * f);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', q));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Dieses Bild kann nicht gelesen werden – bitte als JPG/PNG wählen.')); };
+    img.src = url;
+  });
+}
+
+async function hochladen(id, files) {
+  files = [...files];
+  let ok = 0;
+  try {
+    for (const file of files) {
+      zeige('Foto ' + (ok + 1) + ' von ' + files.length + ' wird hochgeladen …');
+      S = await call('api_fotoHochladen', SESS, id, await verkleinere(file));
+      ok++;
+    }
+  } catch (e) { fehler(e); }
+  delete FOTOS[id];
+  render();
+  if (ok === files.length) zeige(ok + ' Foto' + (ok > 1 ? 's' : '') + ' gespeichert ✓');
+}
+
+async function zeigeFotos(id) {
+  const g = $('gal_' + id);
+  if (!g) return;
+  if (!FOTOS[id]) {
+    g.innerHTML = '<span class="hint">Fotos werden geladen …</span>';
+    try { FOTOS[id] = await call('api_fotos', SESS, id); } catch (e) { fehler(e); g.innerHTML = ''; return; }
+  }
+  g.innerHTML = FOTOS[id].map(f => '<div class="th"><img src="' + f.src + '" alt="Foto">' +
+    (S.gesperrt ? '' : '<button class="x" data-fdel="' + esc(f.id) + '" title="Foto löschen">✕</button>') + '</div>').join('');
+  g.querySelectorAll('img').forEach(i => i.onclick = () => { $('lb').firstChild.src = i.src; $('lb').style.display = 'flex'; });
+  g.querySelectorAll('[data-fdel]').forEach(b => b.onclick = async () => {
+    if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Löschen?'; return; }
+    try { S = await call('api_fotoLoeschen', SESS, id, b.dataset.fdel); delete FOTOS[id]; render(); zeige('Foto gelöscht'); } catch (e) { fehler(e); }
+  });
+}
+
+function lightbox() {
+  if (!$('lb')) {
+    const lb = document.createElement('div'); lb.id = 'lb'; lb.innerHTML = '<img alt="Foto">';
+    lb.onclick = () => lb.style.display = 'none';
+    document.body.appendChild(lb);
+  }
+}
+
+function bindeFotos() {
+  lightbox();
+  document.querySelectorAll('[data-gal]').forEach(b => b.onclick = () => {
+    const id = b.dataset.gal;
+    if (OFFEN.has(id)) OFFEN.delete(id); else OFFEN.add(id);
+    render();
+  });
+  document.querySelectorAll('[data-add]').forEach(i => i.onchange = () => { if (i.files.length) hochladen(i.dataset.add, i.files); });
+  OFFEN.forEach(id => zeigeFotos(id));
+}
+
+// ------------------------------------------------------------- Archiv
+let archivOffen = false;
+
+function archivKarte() {
+  const A = S.archiv || [];
+  const ag = S.rolle === 'ag';
+  if (!ag && !A.length) return '';
+  let h = '<div class="card"><h2>Archiv – frühere Lohnabrechnungen' + (ag ? ' · ' + esc(S.ma.name) : '') + '</h2>';
+  if (!A.length) h += '<p class="hint">Noch nichts archiviert. Hier kannst du ältere Abrechnungen (z.B. aus Fairboss) ablegen – ' +
+    'die Beträge zählen in der Jahresübersicht mit.</p>';
+  A.forEach(a => {
+    const abz = [['AHV/IV/EO', a.ahv], ['ALV', a.alv], ['QST', a.qst]].filter(z => z[1] > 0).map(z => z[0] + ' ' + chf(z[1])).join(' · ');
+    h += '<div class="entry"><div><div class="d">' + esc(a.monatName) + '</div><div class="s">' +
+      (a.stunden ? hm(a.stunden) + ' h · ' : '') + 'Brutto ' + chf(a.brutto) + ' · <b>Netto ' + chf(a.netto) + '</b>' +
+      (abz ? '<br>' + abz : '') + (a.bemerkung ? '<br><i>' + esc(a.bemerkung) + '</i>' : '') + '</div>' +
+      (a.datei ? '<button class="link" data-arch="' + esc(a.id) + '">📄 ' + esc(a.dateiname) + '</button>' : '') + '</div>' +
+      (ag ? '<div class="h"><button class="del" data-adel="' + esc(a.id) + '">Löschen</button></div>' : '') + '</div>';
+  });
+  if (ag) {
+    const vm = new Date(+B.heute.slice(0, 4), +B.heute.slice(5, 7) - 2, 1);
+    const vorMonat = vm.getFullYear() + '-' + String(vm.getMonth() + 1).padStart(2, '0');
+    h += '<details id="archDet"' + (archivOffen ? ' open' : '') + '><summary class="link">＋ Frühere Abrechnung hinzufügen</summary>' +
+      '<div class="row"><div><label class="f">Monat</label><input type="month" id="arM" value="' + vorMonat + '" max="' + B.heute.slice(0, 7) + '" placeholder="JJJJ-MM"></div>' +
+      '<div><label class="f">Stunden</label><input id="arH" inputmode="decimal" placeholder="optional"></div></div>' +
+      '<div class="row"><div><label class="f">Brutto CHF</label><input id="arB" inputmode="decimal"></div>' +
+      '<div><label class="f">Netto CHF</label><input id="arN" inputmode="decimal"></div></div>' +
+      '<div class="row"><div><label class="f">AHV/IV/EO CHF</label><input id="arAhv" inputmode="decimal"></div>' +
+      '<div><label class="f">ALV CHF</label><input id="arAlv" inputmode="decimal"></div>' +
+      '<div><label class="f">Quellensteuer</label><input id="arQst" inputmode="decimal" placeholder="0"></div></div>' +
+      '<div class="hint" id="arCheck" style="margin-top:6px"></div>' +
+      '<label class="f">Bemerkung (optional)</label><input id="arBem" placeholder="z.B. aus Fairboss">' +
+      '<label class="f">PDF oder Foto der Abrechnung (optional)</label><input type="file" id="arDatei" accept="application/pdf,image/*">' +
+      '<button class="btn" id="bArch">Archivieren</button></details>';
+  }
+  return h + '</div>';
+}
+
+function leseDatei(file) {
+  if (file.size > 10 * 1024 * 1024) return Promise.reject(new Error('Datei zu gross (max. 10 MB).'));
+  if (/^image\//.test(file.type)) return verkleinere(file, 2400, 0.85);
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = () => rej(new Error('Datei konnte nicht gelesen werden.'));
+    r.readAsDataURL(file);
+  });
+}
+
+async function oeffneArchiv(id) {
+  try {
+    const f = await call('api_archivDatei', SESS, id);
+    if (/^image\//.test(f.mime)) {
+      $('lb').firstChild.src = 'data:' + f.mime + ';base64,' + f.data; $('lb').style.display = 'flex'; return;
+    }
+    const bin = atob(f.data), arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([arr], { type: f.mime }));
+    const a = document.createElement('a');
+    a.href = url; a.download = f.name; a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (e) { fehler(e); }
+}
+
+function bindeArchiv() {
+  document.querySelectorAll('[data-arch]').forEach(b => b.onclick = () => oeffneArchiv(b.dataset.arch));
+  document.querySelectorAll('[data-adel]').forEach(b => b.onclick = async () => {
+    if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Wirklich löschen?'; return; }
+    try { S = await call('api_archivLoeschen', SESS, b.dataset.adel, monat); render(); zeige('Archiv-Eintrag gelöscht'); } catch (e) { fehler(e); }
+  });
+  if (!$('bArch')) return;
+  $('archDet').ontoggle = () => { archivOffen = $('archDet').open; };
+  const zahl = id => parseFloat(String($(id).value).replace(/['’\s]/g, '').replace(',', '.')) || 0;
+  const pruefe = () => {
+    const b = zahl('arB'), n = zahl('arN');
+    if (!b || !n) { $('arCheck').textContent = ''; return; }
+    const diff = Math.round((b - zahl('arAhv') - zahl('arAlv') - zahl('arQst') - n) * 100) / 100;
+    $('arCheck').textContent = Math.abs(diff) <= 0.05 ? '✓ Brutto − Abzüge = Netto'
+      : '⚠️ Brutto − Abzüge − Netto = ' + chf(diff) + ' (weitere Abzüge? Bitte prüfen.)';
+  };
+  ['arB', 'arN', 'arAhv', 'arAlv', 'arQst'].forEach(id => $(id).oninput = pruefe);
+  $('bArch').onclick = async () => {
+    const d = { maId: S.ma.id, monat: $('arM').value.trim(), stunden: $('arH').value, brutto: $('arB').value,
+      netto: $('arN').value, ahv: $('arAhv').value, alv: $('arAlv').value, qst: $('arQst').value,
+      bemerkung: $('arBem').value, zurueck: monat };
+    try {
+      const f = $('arDatei').files[0];
+      if (f) { zeige('Datei wird hochgeladen …'); d.datei = await leseDatei(f); }
+      S = await call('api_archivHochladen', SESS, d);
+      archivOffen = false; render(); zeige('Archiviert ✓');
+    } catch (e) { fehler(e); }
+  };
+}
+
+function verwaltung() {
+  let h = '<div class="card"><h2>Verwaltung</h2>';
+  const a = S.abschluss;
+  if (S.eintraege.length && (!a || a.status === 'Beanstandet')) {
+    const laufend = monat === B.heute.slice(0, 7);
+    h += '<p class="hint">' + (laufend ? '⚠️ Der Monat läuft noch. Normalerweise wird am 1. automatisch abgeschlossen.' :
+      'Erstellt den Abschluss und schickt ihn beiden Seiten zur Prüfung.') + '</p>' +
+      '<button class="btn" id="bClose">' + (a ? 'Erneut zur Prüfung senden' : 'Monat jetzt abschliessen') + '</button>';
+  } else {
+    h += '<p class="hint">Alle Daten liegen auch in der Google-Tabelle „Work@Wunderlin“.</p>';
+  }
+  if (S.uebersicht && S.uebersicht.length) {
+    h += '<h2 style="margin-top:16px">Jahresübersicht ' + esc(S.ma.name) + '</h2><p class="hint">Freigegebene Monate und Archiv – für SVA-Lohnmeldung und Quellensteuer.</p>';
+    S.uebersicht.forEach(y => {
+      h += '<table style="margin-bottom:10px"><tr class="b"><td>' + y.jahr + ' (' + y.monate + ' Mt.' + (y.archiv ? ', davon ' + y.archiv + ' aus Archiv' : '') + ', ' + hm(y.stunden) + ' h)</td><td></td></tr>' +
+        '<tr><td>Bruttolohn</td><td class="r">' + chf(y.brutto) + '</td></tr>' +
+        Object.keys(y.abzuege).map(n => '<tr><td>' + esc(n) + '</td><td class="r">' + chf(y.abzuege[n]) + '</td></tr>').join('') +
+        '<tr><td>Nettolohn ausbezahlt</td><td class="r">' + chf(y.netto) + '</td></tr></table>';
+    });
+  }
+  return h + '</div>';
+}
+
+function dauer() {
+  const v = $('fVon').value, b = $('fBis').value, p = parseInt($('fPause').value, 10) || 0;
+  if (!v || !b) { $('fDauer').textContent = ''; return; }
+  const m = (+b.slice(0, 2) * 60 + +b.slice(3)) - (+v.slice(0, 2) * 60 + +v.slice(3)) - p;
+  $('fDauer').textContent = m > 0 ? 'Dauer: ' + hm(m / 60) + ' Stunden' : 'Endzeit muss nach Startzeit liegen';
+}
+
+function binden() {
+  document.querySelectorAll('.chips input').forEach(i =>
+    i.onchange = () => i.parentElement.classList.toggle('on', i.checked));
+  if ($('fVon')) { ['fVon', 'fBis', 'fPause'].forEach(id => { $(id).oninput = dauer; $(id).onchange = dauer; }); dauer(); }
+  if ($('fPlan')) {
+    let planGewaehlt = !!bearbId;   // beim Bearbeiten nie automatisch umstellen
+    $('fPlan').onchange = () => { planGewaehlt = true; ppErledigt = []; checklisteNeu(); };
+    $('fDatum').onchange = () => {
+      if (!planGewaehlt) $('fPlan').value = planFuerTag($('fDatum').value);
+      checklisteNeu();
+    };
+    checklisteBinden();
+  }
+
+  document.querySelectorAll('[data-open]').forEach(el => el.onclick = () => { offenId = el.dataset.open; bearbId = null; render(); });
+  if ($('bZur')) $('bZur').onclick = () => { offenId = null; render(); };
+  if ($('bEdit')) $('bEdit').onclick = () => { bearbId = offenId; render(); };
+  if ($('bAbbr')) $('bAbbr').onclick = () => { bearbId = null; render(); };
+  if ($('bDelE')) $('bDelE').onclick = async () => {
+    const b = $('bDelE');
+    if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Wirklich löschen? Nochmals tippen'; return; }
+    try { S = await call('api_eintragLoeschen', SESS, offenId); offenId = null; render(); zeige('Gelöscht'); } catch (e) { fehler(e); }
+  };
+  if (offenId && !bearbId) {
+    const e = S.eintraege.filter(x => x.id === offenId)[0];
+    if (e && e.fotos && e.fotos.length) zeigeFotos(e.id);
+  }
+
+  if ($('bSave') && bearbId) $('bSave').onclick = async () => {
+    const d = {
+      datum: $('fDatum').value, von: $('fVon').value, bis: $('fBis').value, pause: $('fPause').value,
+      art: $('fArt').value, bemerkung: $('fBem').value,
+      aufgaben: formAufgaben(), putzplan: formPutzplan(),
+    };
+    try {
+      S = await call('api_eintragAktualisieren', SESS, bearbId, d);
+      monat = S.monat; bearbId = null; render(); zeige('Änderungen gespeichert ✓');
+    } catch (e) { fehler(e); }
+  };
+  else if ($('bSave')) $('bSave').onclick = async () => {
+    const d = {
+      maId: S.ma.id, datum: $('fDatum').value, von: $('fVon').value, bis: $('fBis').value, pause: $('fPause').value,
+      art: $('fArt').value, bemerkung: $('fBem').value,
+      aufgaben: formAufgaben(), putzplan: formPutzplan(),
+    };
+    const files = $('fFotos') ? [...$('fFotos').files] : [];
+    if (files.length > MAX_FOTOS) { zeige('Maximal ' + MAX_FOTOS + ' Fotos pro Einsatz.', true); return; }
+    try {
+      S = await call('api_eintragSpeichern', SESS, d);
+      store.set('ww_von', d.von); store.set('ww_bis', d.bis);
+      if (files.length && S.neuId) await hochladen(S.neuId, files);
+      else { render(); zeige('Gespeichert ✓'); }
+    } catch (e) { fehler(e); }
+  };
+  document.querySelectorAll('.del').forEach(btn => btn.onclick = async () => {
+    if (!btn.classList.contains('sure')) { btn.classList.add('sure'); btn.textContent = 'Wirklich löschen?'; return; }
+    try { S = await call('api_eintragLoeschen', SESS, btn.dataset.id); render(); zeige('Gelöscht'); } catch (e) { fehler(e); }
+  });
+  if ($('bOk')) $('bOk').onclick = async () => {
+    try { S = await call('api_bestaetigen', SESS, monat, S.ma.id); render(); zeige('Danke, bestätigt ✓'); } catch (e) { fehler(e); }
+  };
+  if ($('bRej')) $('bRej').onclick = () => { rejectOpen = true; render(); $('kom').focus(); };
+  if ($('bRejSend')) $('bRejSend').onclick = async () => {
+    try { S = await call('api_beanstanden', SESS, monat, S.ma.id, $('kom').value); rejectOpen = false; render(); zeige('Gemeldet – danke'); } catch (e) { fehler(e); }
+  };
+  if ($('bFb')) $('bFb').onclick = async () => {
+    try {
+      S = await call('api_fairbossAbgleich', SESS, monat, S.ma.id, { stunden: $('fbH').value, brutto: $('fbB').value, netto: $('fbN').value });
+      render();
+      const ok = S.abschluss.fairboss && S.abschluss.fairboss.ergebnis.indexOf('✓') === 0;
+      zeige(ok ? 'Stimmt überein ✓' : 'Abweichung gefunden', !ok);
+    } catch (e) { fehler(e); }
+  };
+  bindeFotos();
+  bindeArchiv();
+  bindeVorgaben();
+  if ($('bClose')) $('bClose').onclick = async () => {
+    try { S = await call('api_abschliessen', SESS, monat, S.ma.id); render(); zeige('Zur Prüfung gesendet ✓'); } catch (e) { fehler(e); }
+  };
+}
+
+// ------------------------------------------------------------- Dashboard (Arbeitgeber)
+async function dashboard() {
+  try { D = await call('api_dashboard', SESS); PROT = null; protFilter = ''; protAnzahl = 15; ansicht = 'dash'; renderDash(); window.scrollTo(0, 0); } catch (e) { fehler(e); }
+}
+
+function renderDash() {
+  kopf();
+  const t = D.total;
+  const kpi = (l, v, u) => '<div class="kpi"><div class="l">' + l + '</div><div class="v">' + v + '</div><div class="u">' + u + '</div></div>';
+  let h = '<div class="kpis">' +
+    kpi(esc(D.monatName), hm(t.monatStunden) + ' h', t.monatEinsaetze + ' Einsätze · ca. CHF ' + chf(t.monatBrutto) + ' brutto') +
+    kpi('Offene Aufgaben', D.aufgaben.filter(a => a.art !== 'warten').length, D.aufgaben.length ? 'siehe unten' : 'alles erledigt ✓') +
+    kpi('Bruttolohn ' + D.jahr, 'CHF ' + chf(t.jahrBrutto), hm(t.jahrStunden) + ' h · inkl. Archiv') +
+    kpi('Netto ausbezahlt ' + D.jahr, 'CHF ' + chf(t.jahrNetto), 'Abzüge CHF ' + chf(t.jahrAbzuege)) + '</div>';
+
+  const icon = { beanstandet: '⚠️', pruefen: '✅', abschluss: '📅', abweichung: '❗', einladung: '✉️', fairboss: '🔄', warten: '⏳' };
+  h += '<div class="card"><h2>Zu erledigen</h2>';
+  if (!D.aufgaben.length) h += '<p class="hint">Nichts offen. 👍</p>';
+  D.aufgaben.forEach((a, i) => {
+    h += '<div class="todo' + (a.art === 'warten' ? ' still' : '') + '" data-todo="' + i + '"><span class="i">' + (icon[a.art] || '•') + '</span>' +
+      '<span class="t">' + esc(a.text) + '</span>' + (a.art === 'warten' ? '' : '<span class="go">›</span>') + '</div>';
+  });
+  h += '</div>';
+  h += vorgabenAdmin();
+
+  if (!D.personen.length) h += '<div class="card"><p class="hint">Noch keine aktiven Mitarbeitenden.</p></div>';
+  D.personen.forEach(p => {
+    const vmCls = { 'In Prüfung': 'b-pr', 'Beanstandet': 'b-be', 'Freigegeben': 'b-fr' }[p.vormonat.status] || 'b-open';
+    h += '<div class="card pk"><h2>' + esc(p.name) + (p.pwGesetzt ? '' : ' <span class="badge b-be">Kein Passwort</span>') + '</h2><table>' +
+      '<tr><td>' + esc(D.monatName) + '</td><td class="r">' + hm(p.monatStunden) + ' h · ' + p.monatEinsaetze + ' Einsätze</td></tr>' +
+      '<tr><td>Lohn bisher (Vorschau)</td><td class="r">CHF ' + chf(p.monatBrutto) + ' brutto</td></tr>' +
+      '<tr><td>' + esc(D.vormonatName) + '</td><td class="r"><span class="badge ' + vmCls + '">' + esc(p.vormonat.status) + '</span>' +
+        (p.vormonat.netto ? ' CHF ' + chf(p.vormonat.netto) : '') + '</td></tr>' +
+      (p.jahr ? '<tr><td>Jahr ' + D.jahr + ' (' + p.jahr.monate + ' Mt.)</td><td class="r">Brutto ' + chf(p.jahr.brutto) + ' · Netto ' + chf(p.jahr.netto) + '</td></tr>' : '') +
+      '<tr><td>Letzter Einsatz</td><td class="r">' + (p.letzterEinsatz ? datumCH(p.letzterEinsatz) + p.letzterEinsatz.slice(0, 4) : '–') + '</td></tr>' +
+      '<tr><td>Letzte Anmeldung</td><td class="r">' + esc(p.letzteAnmeldung || '–') + '</td></tr></table>' +
+      '<button class="btn sm ghost" data-oeffne="' + esc(p.id) + '">Einsätze öffnen</button></div>';
+  });
+  h += verlaufKarte();
+  $('app').innerHTML = h;
+
+  document.querySelectorAll('[data-todo]').forEach(el => el.onclick = () => {
+    const a = D.aufgaben[+el.dataset.todo];
+    if (a.art === 'warten') return;
+    if (a.ziel === 'ma') return mitarbeitende();
+    monat = a.monat; maId = a.maId; laden();
+  });
+  document.querySelectorAll('[data-oeffne]').forEach(b => b.onclick = () => { maId = b.dataset.oeffne; monat = B.heute.slice(0, 7); laden(); });
+  bindeVorgaben();
+  bindeVerlauf();
+}
+
+// ------------------------------------------------------------- Verlauf (Protokoll)
+const PICON = { 'Einsatz erfasst': '➕', 'Einsatz geändert': '✏️', 'Einsatz gelöscht': '🗑️', 'Foto hinzugefügt': '📷', 'Foto gelöscht': '📷',
+  'Anmeldung': '🔑', 'Passwort gesetzt': '🔑', 'Abrechnung bestätigt': '✅', 'Abrechnung beanstandet': '⚠️', 'Monat zur Prüfung gesendet': '📤',
+  'Fairboss-Abgleich': '🔄', 'Vorgabe erfasst': '📋', 'Vorgabe erledigt': '✔️', 'Vorgabe wieder geöffnet': '↩️', 'Vorgabe gelöscht': '🗑️',
+  'Archiv-Eintrag erfasst': '🗄️', 'Archiv-Eintrag gelöscht': '🗑️', 'Einladung gesendet': '✉️', 'Passwort-Link gesendet': '✉️',
+  'Person angelegt': '👤', 'Person geändert': '👤', 'Person aktiviert': '👤', 'Person deaktiviert': '👤' };
+
+function verlaufKarte() {
+  const L = PROT || D.protokoll || [];
+  let h = '<div class="card"><h2>🕓 Verlauf – wer hat wann was gemacht</h2>' +
+    '<select id="prFilter" style="margin-bottom:6px"><option value="">Alle Personen</option>' +
+    D.personen.map(p => '<option value="' + esc(p.id) + '"' + (protFilter === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</select>';
+  if (!L.length) h += '<p class="hint">Noch keine Einträge.</p>';
+  L.forEach(x => {
+    h += '<div class="pl"><div class="z">' + esc(x.zeit) + '</div><div>' + (PICON[x.aktion] || '•') + ' <b>' + esc(x.wer) + '</b>: ' + esc(x.aktion) +
+      (x.ma && x.ma !== x.wer ? ' <span class="hint">(' + esc(x.ma) + ')</span>' : '') + '</div>' +
+      (x.details ? '<div class="x">' + esc(x.details) + '</div>' : '') + '</div>';
+  });
+  if (L.length >= protAnzahl) h += '<button class="btn sm ghost" id="prMehr">Mehr anzeigen</button>';
+  return h + '<p class="hint">Vollständig im Tabellenblatt „Protokoll“.</p></div>';
+}
+
+function bindeVerlauf() {
+  const neu = async () => {
+    try { PROT = await call('api_protokoll', SESS, protAnzahl, protFilter); renderDash(); } catch (e) { fehler(e); }
+  };
+  if ($('prFilter')) $('prFilter').onchange = () => { protFilter = $('prFilter').value; protAnzahl = 15; neu(); };
+  if ($('prMehr')) $('prMehr').onclick = () => { protAnzahl += 50; neu(); };
+}
+
+// ------------------------------------------------------------- Vorgaben
+const VFOTOS = {};
+
+function vorgabeHtml(v, ag) {
+  const id = esc(v.id), offen = v.status === 'Offen';
+  return '<div class="vg"><div class="d">' + (offen ? '📌 ' : '✓ ') + esc(v.titel) +
+    (v.zeitraum ? ' <span class="badge b-open">' + esc(v.zeitraum) + '</span>' : '') + '</div>' +
+    (ag ? '<div class="hint">für ' + esc(v.maName) + '</div>' : '') +
+    (v.text ? '<div class="s">' + esc(v.text) + '</div>' : '') +
+    (v.fotos ? '<button class="link" data-vgal="' + id + '">📷 ' + v.fotos + ' Foto' + (v.fotos > 1 ? 's' : '') + ' ansehen</button>' +
+      '<div class="gal" id="vgal_' + id + '"></div>' : '') +
+    '<div class="hint">' + esc(v.erstelltVon) + ', ' + esc(v.erstellt) +
+      (offen ? '' : ' · erledigt ' + esc(v.erledigtAm) + (v.erledigtVon ? ' (' + esc(v.erledigtVon) + ')' : '')) + '</div>' +
+    (offen ? '<button class="btn sm ok" data-vstat="' + id + '" data-wert="1">✓ Erledigt</button>'
+           : '<button class="btn sm ghost" data-vstat="' + id + '" data-wert="0">Wieder öffnen</button>') +
+    (ag ? '<button class="btn sm ghost" data-vdel="' + id + '">Löschen</button>' : '') + '</div>';
+}
+
+function vorgabenKarte() {
+  const V = S.vorgaben || [];
+  if (!V.length) return '';
+  const offen = V.filter(v => v.status === 'Offen'), erl = V.filter(v => v.status !== 'Offen');
+  return '<div class="card"><h2>📋 Vorgaben</h2>' +
+    (offen.length ? offen.map(v => vorgabeHtml(v, false)).join('') : '<p class="hint">Keine offenen Vorgaben. 👍</p>') +
+    (erl.length ? '<details><summary class="hint">Erledigt (' + erl.length + ')</summary>' + erl.map(v => vorgabeHtml(v, false)).join('') + '</details>' : '') +
+    '</div>';
+}
+
+function vorgabenAdmin() {
+  const V = D.vorgaben || [];
+  const offen = V.filter(v => v.status === 'Offen'), erl = V.filter(v => v.status !== 'Offen');
+  let h = '<div class="card"><h2>📋 Vorgaben</h2>';
+  h += offen.length ? offen.map(v => vorgabeHtml(v, true)).join('') : '<p class="hint">Keine offenen Vorgaben.</p>';
+  if (erl.length) h += '<details><summary class="hint">Kürzlich erledigt (' + erl.length + ')</summary>' + erl.map(v => vorgabeHtml(v, true)).join('') + '</details>';
+  if (D.personen.length) {
+    h += '<details id="vgDet"' + (vgOffen ? ' open' : '') + ' style="margin-top:8px"><summary class="link">＋ Neue Vorgabe</summary>' +
+      '<label class="f">Für</label><select id="vgFuer">' + (D.personen.length > 1 ? '<option value="alle">Alle</option>' : '') +
+        D.personen.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>').join('') + '</select>' +
+      '<label class="f">Titel</label><input id="vgTitel" maxlength="120" placeholder="z.B. Fenster im Wohnzimmer putzen">' +
+      '<label class="f">Beschreibung (optional)</label><textarea id="vgText" rows="3" placeholder="Was genau, worauf achten …"></textarea>' +
+      '<label class="f">Zeitraum</label><select id="vgZeit"><option value="woche">Diese Woche</option><option value="einsatz">Nächster Einsatz</option>' +
+        '<option value="naechste">Nächste Woche</option><option value="monat">Diesen Monat</option><option value="bis">Bis Datum …</option>' +
+        '<option value="">Ohne Termin</option></select>' +
+      '<input type="date" id="vgBis" min="' + B.heute + '" style="display:none;margin-top:6px">' +
+      '<label class="f">Fotos zur Erklärung (optional, max. 5)</label><input type="file" id="vgFotos" accept="image/*" multiple>' +
+      '<button class="btn" id="bVg">Speichern &amp; per E-Mail senden</button></details>';
+  }
+  return h + '</div>';
+}
+
+function zeitraumText(art) {
+  const ch = d => String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.';
+  const h = new Date(B.heute + 'T12:00:00');
+  const mo = new Date(h); mo.setDate(h.getDate() - ((h.getDay() + 6) % 7));
+  const so = new Date(mo); so.setDate(mo.getDate() + 6);
+  if (art === 'woche') return 'Diese Woche ' + ch(mo) + '–' + ch(so);
+  if (art === 'naechste') { mo.setDate(mo.getDate() + 7); so.setDate(so.getDate() + 7); return 'Nächste Woche ' + ch(mo) + '–' + ch(so); }
+  if (art === 'einsatz') return 'Nächster Einsatz';
+  if (art === 'monat') return MONATE_JS[h.getMonth()] + ' ' + h.getFullYear();
+  if (art === 'bis') { const v = $('vgBis').value; if (!v) throw new Error('Bitte ein Datum wählen.'); return 'Bis ' + v.slice(8, 10) + '.' + v.slice(5, 7) + '.' + v.slice(0, 4); }
+  return '';
+}
+const MONATE_JS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+
+function bindeVorgaben() {
+  lightbox();
+  document.querySelectorAll('[data-vgal]').forEach(b => b.onclick = async () => {
+    const id = b.dataset.vgal, g = $('vgal_' + id);
+    if (g.innerHTML) { g.innerHTML = ''; return; }
+    try {
+      if (!VFOTOS[id]) VFOTOS[id] = await call('api_vorgabeFotos', SESS, id);
+      g.innerHTML = VFOTOS[id].map(f => '<div class="th"><img src="' + f.src + '" alt="Foto"></div>').join('');
+      g.querySelectorAll('img').forEach(i => i.onclick = () => { $('lb').firstChild.src = i.src; $('lb').style.display = 'flex'; });
+    } catch (e) { fehler(e); }
+  });
+  document.querySelectorAll('[data-vstat]').forEach(b => b.onclick = async () => {
+    try {
+      await call('api_vorgabeStatus', SESS, b.dataset.vstat, b.dataset.wert === '1');
+      zeige(b.dataset.wert === '1' ? 'Erledigt ✓ – danke!' : 'Wieder geöffnet');
+      if (ansicht === 'dash') dashboard(); else laden();
+    } catch (e) { fehler(e); }
+  });
+  document.querySelectorAll('[data-vdel]').forEach(b => b.onclick = async () => {
+    if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Wirklich löschen?'; return; }
+    try { D = await call('api_vorgabeLoeschen', SESS, b.dataset.vdel); renderDash(); zeige('Vorgabe gelöscht'); } catch (e) { fehler(e); }
+  });
+  if (!$('bVg')) return;
+  $('vgDet').ontoggle = () => { vgOffen = $('vgDet').open; };
+  $('vgZeit').onchange = () => { $('vgBis').style.display = $('vgZeit').value === 'bis' ? '' : 'none'; };
+  $('bVg').onclick = async () => {
+    try {
+      const files = [...$('vgFotos').files];
+      if (files.length > 5) throw new Error('Maximal 5 Fotos pro Vorgabe.');
+      if (!$('vgTitel').value.trim()) throw new Error('Bitte einen Titel eingeben.');
+      const d = { fuer: $('vgFuer').value, titel: $('vgTitel').value, text: $('vgText').value, zeitraum: zeitraumText($('vgZeit').value), fotos: [] };
+      for (let i = 0; i < files.length; i++) { zeige('Foto ' + (i + 1) + ' von ' + files.length + ' wird vorbereitet …'); d.fotos.push(await verkleinere(files[i])); }
+      zeige('Wird gespeichert und gesendet …');
+      D = await call('api_vorgabeSpeichern', SESS, d);
+      vgOffen = false; renderDash(); zeige('Vorgabe gespeichert, E-Mail gesendet ✓');
+    } catch (e) { fehler(e); }
+  };
+}
+
+// ------------------------------------------------------------- Mitarbeitende
+async function mitarbeitende() {
+  try { ML = await call('api_mitarbeiterListe', SESS); ansicht = 'ma'; renderMa(); } catch (e) { fehler(e); }
+}
+
+function renderMa() {
+  kopf();
+  let h = '';
+  if (bearbeite) h += maFormular(bearbeite);
+  h += '<div class="card"><h2>Mitarbeitende & Zugänge</h2>' +
+    '<button class="btn sm" id="bNeu">+ Neue Person</button>';
+  ML.liste.forEach(p => {
+    const lohn = p.rolle === 'Arbeitnehmer'
+      ? 'CHF ' + Number(p.grundlohn).toFixed(2) + '/h + ' + p.ferien + '% Ferien · Abzüge AHV ' + p.ahv + '%, ALV ' + p.alv + '%, QST ' + p.qst + '%'
+      : 'Arbeitgeber (Verwaltung)';
+    h += '<div class="pers' + (p.aktiv ? '' : ' inaktiv') + '"><div class="n">' + esc(p.name) + (p.id === ML.ich ? ' (du)' : '') +
+      (p.aktiv ? '' : ' – deaktiviert') + '</div>' +
+      '<div class="hint">' + esc(p.email) + '<br>' + esc(lohn) + '<br>' +
+      (p.pwGesetzt ? 'Passwort gesetzt' + (p.letzteAnmeldung ? ' · letzte Anmeldung ' + esc(p.letzteAnmeldung) : '') : '⚠️ Passwort noch nicht festgelegt') + '</div>' +
+      '<button class="btn sm ghost" data-edit="' + esc(p.id) + '">Bearbeiten</button>' +
+      (p.aktiv ? '<button class="btn sm ghost" data-inv="' + esc(p.id) + '">' + (p.pwGesetzt ? 'Passwort-Link senden' : '✉️ Einladung senden') + '</button>' : '') +
+      (p.id !== ML.ich ? '<button class="btn sm ghost" data-akt="' + esc(p.id) + '" data-wert="' + (p.aktiv ? '0' : '1') + '">' + (p.aktiv ? 'Deaktivieren' : 'Aktivieren') + '</button>' : '') +
+      '</div>';
+  });
+  h += '</div>';
+  $('app').innerHTML = h;
+
+  $('bNeu').onclick = () => { bearbeite = {}; renderMa(); window.scrollTo(0, 0); };
+  document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
+    bearbeite = ML.liste.filter(p => p.id === b.dataset.edit)[0]; renderMa(); window.scrollTo(0, 0);
+  });
+  document.querySelectorAll('[data-inv]').forEach(b => b.onclick = async () => {
+    if (!b.classList.contains('sure')) { b.classList.add('sure'); b.dataset.txt = b.textContent; b.textContent = 'Jetzt senden? Nochmals tippen'; return; }
+    b.disabled = true;
+    try { zeige(await call('api_einladungSenden', SESS, b.dataset.inv)); b.textContent = 'Gesendet ✓'; }
+    catch (e) { fehler(e); b.disabled = false; b.classList.remove('sure'); b.textContent = b.dataset.txt; }
+  });
+  document.querySelectorAll('[data-akt]').forEach(b => b.onclick = async () => {
+    if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Sicher?'; return; }
+    try { ML = await call('api_mitarbeiterAktiv', SESS, b.dataset.akt, b.dataset.wert === '1'); renderMa(); } catch (e) { fehler(e); }
+  });
+  if ($('fMa')) bindeMaFormular();
+}
+
+function maFormular(p) {
+  const L = B.standardLohn;
+  const neu = !p.id;
+  const v = (k, d) => esc(p[k] !== undefined && p[k] !== '' ? p[k] : d);
+  const istAN = (p.rolle || 'Arbeitnehmer') === 'Arbeitnehmer';
+  return '<div class="card"><h2>' + (neu ? 'Neue Person' : esc(p.name) + ' bearbeiten') + '</h2><form id="fMa">' +
+    '<label class="f">Rolle</label><select id="mRolle"><option' + (istAN ? ' selected' : '') + '>Arbeitnehmer</option>' +
+    '<option' + (istAN ? '' : ' selected') + '>Arbeitgeber</option></select>' +
+    '<label class="f">Name (Vor- und Nachname)</label><input id="mName" value="' + v('name', '') + '" required>' +
+    '<label class="f">E-Mail (für Anmeldung und Abrechnungen)</label><input id="mEmail" type="email" value="' + v('email', '') + '" required>' +
+    '<label class="f">Adresse (erscheint auf der Lohnabrechnung)</label><input id="mAdr" value="' + v('adresse', '') + '" placeholder="Strasse Nr., PLZ Ort">' +
+    '<div id="mLohn"' + (istAN ? '' : ' style="display:none"') + '>' +
+    '<h2 style="margin-top:16px">Entlöhnung</h2>' +
+    '<div class="row"><div><label class="f">Grundlohn CHF/h</label><input id="mG" inputmode="decimal" value="' + v('grundlohn', L.grundlohn) + '"></div>' +
+    '<div><label class="f">Ferienzuschlag %</label><input id="mF" inputmode="decimal" value="' + v('ferien', L.ferien) + '"></div></div>' +
+    '<div class="hint">4 Wochen Ferien = 8.33 %, 5 Wochen = 10.64 %</div>' +
+    '<div class="row"><div><label class="f">AHV/IV/EO %</label><input id="mAhv" inputmode="decimal" value="' + v('ahv', L.ahv) + '"></div>' +
+    '<div><label class="f">ALV %</label><input id="mAlv" inputmode="decimal" value="' + v('alv', L.alv) + '"></div>' +
+    '<div><label class="f">Quellensteuer %</label><input id="mQst" inputmode="decimal" value="' + v('qst', L.qst) + '"></div></div>' +
+    '<div class="hint" id="mVor"></div>' +
+    '<div class="hint" style="margin-top:6px">Änderungen gelten für noch nicht abgeschlossene Monate. Abgeschlossene Abrechnungen bleiben unverändert.</div>' +
+    '</div>' +
+    (neu ? '<p class="hint">Es wird noch keine E-Mail verschickt. Die Einladung sendest du danach selbst über „✉️ Einladung senden“ in der Liste.</p>' : '') +
+    '<button class="btn" type="submit">' + (neu ? 'Anlegen' : 'Speichern') + '</button>' +
+    '<button class="btn ghost" type="button" id="mAbbr">Abbrechen</button></form></div>';
+}
+
+function bindeMaFormular() {
+  const vor = () => {
+    const n = id => parseFloat(String($(id).value).replace(',', '.')) || 0;
+    const brutto = Math.round(n('mG') * (1 + n('mF') / 100) * 100) / 100;
+    const netto = Math.round(brutto * (1 - (n('mAhv') + n('mAlv') + n('mQst')) / 100) * 20) / 20;
+    $('mVor').textContent = 'Ergibt pro Stunde: brutto CHF ' + chf(brutto) + ' · netto ca. CHF ' + chf(netto);
+  };
+  ['mG', 'mF', 'mAhv', 'mAlv', 'mQst'].forEach(id => $(id).oninput = vor); vor();
+  $('mRolle').onchange = () => $('mLohn').style.display = $('mRolle').value === 'Arbeitnehmer' ? '' : 'none';
+  $('mAbbr').onclick = () => { bearbeite = null; renderMa(); };
+  $('fMa').onsubmit = async ev => {
+    ev.preventDefault();
+    const d = { id: bearbeite.id || '', rolle: $('mRolle').value, name: $('mName').value, email: $('mEmail').value,
+      adresse: $('mAdr').value, grundlohn: $('mG').value, ferien: $('mF').value, ahv: $('mAhv').value,
+      alv: $('mAlv').value, qst: $('mQst').value };
+    try {
+      ML = await call('api_mitarbeiterSpeichern', SESS, d);
+      zeige(d.id ? 'Gespeichert ✓' : 'Angelegt ✓ – Einladung jetzt über „✉️ Einladung senden“ verschicken');
+      bearbeite = null; renderMa();
+    } catch (e) { fehler(e); }
+  };
+}
+
+// ------------------------------------------------------------- Start
+if (B.pwToken) zeigePwSetzen();
+else if (SESS) laden();
+else zeigeLogin();
+</script>
+<script>
+window.WW_API = "https://script.google.com/macros/s/AKfycbxP_q_d7gQp-WcGBBfSGuNXIwptaeA3X53wdzVVAZs7KIfJ_FZKPku7xcRQf71ZTyxR/exec";
+(function () {
+  var q = new URLSearchParams(location.search);
+  var p = { pw: q.get('pw') || '', m: q.get('m') || '', u: q.get('u') || '' };
+  document.getElementById('app').innerHTML = '<p style="padding:24px;color:#6b7280">Wird geladen …</p>';
+  fetch(window.WW_API, { method: 'POST', body: JSON.stringify({ fn: 'api_boot', args: [p] }), credentials: 'omit' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (!d.ok) throw new Error(d.e);
+      window.__BOOT__ = d.r;
+      if (location.search) history.replaceState(null, '', location.pathname);   // Token nicht in der Adresszeile lassen
+      var s = document.createElement('script');
+      s.textContent = document.getElementById('ww-main').textContent;
+      document.body.appendChild(s);
+    })
+    .catch(function () {
+      document.getElementById('app').innerHTML = '<div class="card"><h2>Keine Verbindung</h2>' +
+        '<p>Die App konnte nicht geladen werden. Bitte Internet prüfen.</p>' +
+        '<button class="btn" onclick="location.reload()">Nochmals versuchen</button></div>';
+    });
+})();
+</script>
+</body>
+</html>
